@@ -21,7 +21,7 @@ Chúng ta được cho 1 file `chall.py`, bên trong chứa cả đoạn code m�
   - **Trường hợp 2 `(p * b, q * a)`**: đây mới là thứ ta cần, vì dù `A` là `p * b` hay `q * a` thì `A` và `n = p * a` đều có chung đúng 1 thừa số nguyên tố, nên tính `p1 = gcd(A, n)` sẽ tách ra ngay `p` hoặc `a` (và `p2 = n // p1`).
   Do đó trong vòng lặp ta thêm điều kiện `if 1 < p1 < n: break` để tự động bỏ qua nếu vô tình gặp trường hợp 1 trước, và chỉ dừng lại khi tách đúng trường hợp 2.
 - Có đủ cặp thừa số nguyên tố `(p1, p2)` của `n` rồi thì ta tính `phi = (p1 - 1) * (p2 - 1)`, tính khóa bí mật `d = pow(65537, -1, phi)` rồi giải mã `c1` là lấy được `FLAG`.
-- Vì `N = n * m` dài tới 8192 bit và vòng lặp Fermat cần đi qua hơn 7,2 triệu bước (Python thường hay mấy trang Python online cơ bản chạy sẽ bị treo/quá giờ), ta chạy trực tiếp trên **Google Colab** kết hợp thư viện C tăng tốc **`gmpy2`** (chỉ cần tạo Notebook mới trên `colab.research.google.com`, dán nguyên đoạn code bên dưới vào ô Code và bấm **Play ▶**, chờ khoảng 5–15 giây là in ra `FLAG`):
+- Vì `N = n * m` lớn nên ta sẽ chạy trên **Google Collab**
 
 ```python
 !pip install -q gmpy2
