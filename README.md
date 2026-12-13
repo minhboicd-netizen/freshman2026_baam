@@ -1,4 +1,4 @@
-# SỐ BÀI EM LÀM ĐƯỢC: 8 BÀI
+# SỐ BÀI EM LÀM ĐƯỢC TRONG KỲ THI: 8 BÀI
 ## CRYPTO: 4 bài
 - Beginner 1
 - Beginner 2
