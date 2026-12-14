@@ -15,7 +15,9 @@ Chúng ta được cho 1 file `chall.zip`, giải nén ra bên trong có file co
 - Thấy 2 trường hợp chỉ khác nhau đúng dấu trừ trong phép `mod p`, ta nghĩ tới cách phân biệt bằng tính chất **thặng dư bậc hai**. Muốn tách được `n` và `-n` thì cần `a` là thặng dư bậc hai còn `-1` thì không, nên ta mới đi kiểm tra `pow(a, (p - 1) // 2, p)` (theo **Tiêu chuẩn Euler** để xem `a` có phải thặng dư bậc hai không) và `p % 4` (để xem `-1` có phải thặng dư bậc hai không).
 - Ta chạy Python kiểm tra thử thì đúng là ra `p % 4 == 3` và `pow(a, (p - 1) // 2, p) == 1`.
 - Vì `pow(a, (p - 1) // 2, p) == 1` nên `a` là thặng dư bậc hai, kéo theo dù mũ `e` lên bao nhiêu thì `n` vẫn là thặng dư bậc hai, tính `pow(n, (p - 1) // 2, p)` lúc nào cũng ra `1`.
-- Còn vì `p % 4 == 3` nên `-1` không phải là thặng dư bậc hai, lúc thêm dấu trừ vào thành `-n % p` thì nó sẽ không còn là thặng dư bậc hai nữa, tính `pow(-n % p, (p - 1) // 2, p)` luôn ra `p - 1`.
+- Còn vì `p % 4 == 3 == 2k + 1` (với `k` là số lẻ) nên `-1` không phải là thặng dư bậc hai, lúc thêm dấu trừ vào thành `-n % p` thì nó sẽ không còn là thặng dư bậc hai nữa, tính `pow(-n % p, (p - 1) // 2, p)` luôn ra `p - 1`.
+    - **Trường hợp 1**: `x = n` thì `x = pow(a, e, p)` nên `pow(x, (p - 1) // 2, p) = pow(pow(a, e, p), (p - 1) // 2, p) = pow(pow(a, (p - 1) // 2, p), e, p)` mà ta có được `pow(a, (p - 1) // 2, p) = 1` nên `pow(1, e, p) = 1` suy ra `x = n` khi `pow(x, (p - 1) // 2, p) = 1`;
+    - **Trường hợp 2**: `x = -n % p` thì `x = -1 * pow(a, e, p) % p` nên `pow(x, (p - 1) // 2, p) = pow(-1, (p - 1) // 2, p) * pow(pow(a, e, p), (p - 1) // 2, p) % p` mà ta lại có được `pow(pow(a, e, p), (p - 1) // 2, p) = 1` (đã chứng minh trên) nên `x = -n % p = pow(-1, (p - 1) // 2, p) * 1 % p = -1 % p = p - 1` vì `(p - 1) / 2` là số lẻ nên `pow(-1, (p - 1) // 2, p) = -1`.
 - Vậy là ta viết code duyệt từng số `x` trong `output.txt`: tính `pow(x, (p - 1) // 2, p)`, ra `1` thì ghi bit `'1'`, còn lại ghi bit `'0'`. Cuối cùng gom cứ 8 bit thành 1 ký tự là ra `FLAG`:
 
 ```python
